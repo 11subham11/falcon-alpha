@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-building text-2xl"></i>
+                    <h1 class="text-2xl font-bold">Structural Engineering Assistant</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm">AI-Powered Engineering Solutions</span>
+                    <i class="fas fa-robot text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-lg shadow-md mb-6">
+            <div class="flex border-b">
+                <button onclick="showTab('beam')" class="tab-btn px-6 py-3 text-blue-600 border-b-2 border-blue-600 font-medium" data-tab="beam">
+                    <i class="fas fa-ruler-horizontal mr-2"></i>Beam Analysis
+                </button>
+                <button onclick="showTab('load')" class="tab-btn px-6 py-3 text-gray-600 hover:text-blue-600 font-medium" data-tab="load">
+                    <i class="fas fa-weight mr-2"></i>Load Calculation
+                </button>
+                <button onclick="showTab('calculator')" class="tab-btn px-6 py-3 text-gray-600 hover:text-blue-600 font-medium" data-tab="calculator">
+                    <i class="fas fa-calculator mr-2"></i>AI Calculator
+                </button>
+                <button onclick="showTab('materials')" class="tab-btn px-6 py-3 text-gray-600 hover:text-blue-600 font-medium" data-tab="materials">
+                    <i class="fas fa-cube mr-2"></i>Materials
+                </button>
+            </div>
+        </div>
+
+        <!-- Beam Analysis Tab -->
+        <div id="beam-tab" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Input Form -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">
+                        <i class="fas fa-edit mr-2 text-blue-600"></i>Beam Parameters
+                    </h2>
+                    <form id="beamForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Length (meters)</label>
+                            <input type="number" id="beamLength" step="0.1" value="5.0" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Load (kN)</label>
+                            <input type="number" id="beamLoad" step="0.1" value="10.0" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Support Type</label>
+                            <select id="supportType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="simply_supported">Simply Supported</option>
+                                <option value="cantilever">Cantilever</option>
+                                <option value="fixed">Fixed</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Material Type</label>
+                            <select id="materialType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="steel">Steel</option>
+                                <option value="concrete">Concrete</option>
+                                <option value="wood">Wood</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Beam Type</label>
+                            <select id="beamType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="rectangular">Rectangular</option>
+                                <option value="I-beam">I-Beam</option>
+                                <option value="circular">Circular</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Width (mm)</label>
+                                <input type="number" id="beamWidth" step="1" value="200" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Height (mm)</label>
+                                <input type="number" id="beamHeight" step="1" value="400" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-chart-line mr-2"></i>Analyze Beam
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">
+                        <i class="fas fa-chart-bar mr-2 text-green-600"></i>Analysis Results
+                    </h2>
+                    <div id="beamResults" class="space-y-4">
+                        <div class="text-gray-500 text-center py-8">
+                            <i class="fas fa-info-circle text-4xl mb-3"></i>
+                            <p>Enter beam parameters and click "Analyze Beam" to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load Calculation Tab -->
+        <div id="load-tab" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Input Form -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">
+                        <i class="fas fa-building mr-2 text-blue-600"></i>Building Parameters
+                    </h2>
+                    <form id="loadForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Building Type</label>
+                            <select id="buildingType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="industrial">Industrial</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Area (m²)</label>
+                            <input type="number" id="buildingArea" step="1" value="500" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Number of Floors</label>
+                            <input type="number" id="buildingFloors" step="1" value="3" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                            <input type="text" id="buildingLocation" placeholder="City, State" value="New York, NY"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Roof Type</label>
+                            <select id="roofType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="flat">Flat</option>
+                                <option value="pitched">Pitched</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Occupancy Type</label>
+                            <select id="occupancyType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="office">Office</option>
+                                <option value="residential">Residential</option>
+                                <option value="storage">Storage</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-calculator mr-2"></i>Calculate Loads
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">
+                        <i class="fas fa-chart-pie mr-2 text-green-600"></i>Load Results
+                    </h2>
+                    <div id="loadResults" class="space-y-4">
+                        <div class="text-gray-500 text-center py-8">
+                            <i class="fas fa-info-circle text-4xl mb-3"></i>
+                            <p>Enter building parameters and click "Calculate Loads" to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Calculator Tab -->
+        <div id="calculator-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">
+                    <i class="fas fa-robot mr-2 text-blue-600"></i>AI-Powered Engineering Calculator
+                </h2>
+                <form id="calculatorForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Calculation Type</label>
+                        <select id="calculationType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="stress">Stress Analysis</option>
+                            <option value="deflection">Deflection Calculation</option>
+                            <option value="buckling">Buckling Analysis</option>
+                            <option value="connection">Connection Design</option>
+                            <option value="custom">Custom Calculation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="calculationDescription" rows="3" placeholder="Describe the engineering calculation you need..."
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Parameters (JSON format)</label>
+                        <textarea id="calculationParameters" rows="4" placeholder='{"force": 100, "area": 50, "length": 10}'
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"></textarea>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-calculator mr-2"></i>Calculate
+                        </button>
+                        <button type="button" onclick="verifyCalculation()" class="flex-1 bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition duration-200">
+                            <i class="fas fa-check-circle mr-2"></i>Verify
+                        </button>
+                    </div>
+                </form>
+                <div id="calculatorResults" class="mt-6 space-y-4">
+                    <!-- Results will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Materials Tab -->
+        <div id="materials-tab" class="tab-content hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">
+                    <i class="fas fa-database mr-2 text-blue-600"></i>Engineering Materials Database
+                </h2>
+                <div class="mb-4">
+                    <button onclick="loadMaterials()" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">
+                        <i class="fas fa-sync mr-2"></i>Load Materials
+                    </button>
+                </div>
+                <div id="materialsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Materials will appear here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center">
+                <p class="text-sm">© 2024 Structural Engineering Assistant - AI-Powered Solutions</p>
+                <p class="text-xs mt-2 text-gray-400">Always verify calculations with applicable building codes and standards</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
